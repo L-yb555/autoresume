@@ -1,0 +1,134 @@
+\input{settings}
+\setlength{\emergencystretch}{2em}
+\titleformat{\section}
+  {\Large\bfseries\raggedright}
+  {}{0em}
+  {}
+  [{\color{ResumeBlue}\titlerule}]
+\titlespacing*{\section}{0cm}{0.42em}{0.25em}
+\titlespacing*{\subsection}{0cm}{0.28em}{0.12em}
+\setlist[itemize]{topsep=0.03em, itemsep=0.01em, parsep=0em, partopsep=0em, leftmargin=1.25em}
+\setlist[enumerate]{topsep=0.03em, itemsep=0.01em, parsep=0em, partopsep=0em, leftmargin=1.42em}
+\renewcommand{\arraystretch}{0.98}
+\renewcommand{\CJKglue}{\hskip 0.012em}
+
+% Compile from this directory:
+%   xelatex -interaction=nonstopmode main.tex
+\newcommand{\candidateName}{张三}
+\newcommand{\school}{示例大学 · 软件工程}
+\newcommand{\contact}{
+    \scriptsize
+    \textcolor{white}{
+        \faEnvelope \quad \href{mailto:example@example.com}{example@example.com}
+        \hspace{3em}
+        \faPhone \quad +86 000 0000 0000
+        \hspace{3em}
+        \faGithub \quad \href{https://github.com/example}{github.com/example}
+    }
+}
+
+\newcommand{\resumeDecor}{
+    \begin{tikzpicture}[remember picture, overlay]
+        \node[anchor=north, inner sep=0pt](header) at (current page.north){
+            \includegraphics[width=\paperwidth]{images/header.png}
+        };
+        \node[anchor=west](school_logo) at (header.west){
+            \hspace{0.5cm}
+            \includegraphics[width=0.15\textwidth]{images/whu_logo_1.png}
+        };
+        \node[anchor=east](school_name) at(header.east){
+            \textcolor{white}{\textbf{\school}}
+            \hspace{0.5cm}
+        };
+    \end{tikzpicture}
+
+    \begin{tikzpicture}[remember picture, overlay]
+        \node[anchor=south, inner sep=0pt](footer) at (current page.south){
+            \includegraphics[width=\paperwidth]{images/footer.png}
+        };
+        \node[anchor=center] at(footer.center){\contact};
+    \end{tikzpicture}
+
+    \begin{tikzpicture}[remember picture, overlay]
+        \node[opacity=0.05] at(current page.center){
+            \includegraphics[width=0.68\paperwidth, keepaspectratio]{images/whu_logo_big.png}
+        };
+    \end{tikzpicture}
+}
+
+\newcommand{\sectionIcon}[2]{\makebox[\widthof{#1}][c]{\color{ResumeBlue}{#1}}\quad #2}
+
+%%%%%%%%%%%%%%%%%%%%
+% Resume body
+%%%%%%%%%%%%%%%%%%%%
+\begin{document}
+\resumeDecor
+\vspace*{-0.98em}
+\scriptsize
+
+\begin{minipage}{0.80\textwidth}
+    \section[个人信息]{\sectionIcon{\faAddressCard}{个人信息}}
+    \begin{tabularx}{\linewidth}{p{\widthof{求职意向:}}Xp{\widthof{最高学历:}}X}
+        姓\ \ \ \ \ \ \ \ 名: & 张三 &
+        性\ \ \ \ \ \ \ \ 别: & 男 / 女 \\
+        城\ \ \ \ \ \ \ \ 市: & 上海 / 北京 / 远程 &
+        求职状态: & 实习 / 校招 \\
+        最高学历: & 硕士在读 &
+        求职意向: & Agent 开发工程师实习生 \\
+    \end{tabularx}
+\end{minipage}
+\hspace{1.5em}
+\begin{minipage}{0.12\textwidth}
+    \setlength{\fboxsep}{0pt}
+    \doublebox{\includegraphics[width=\linewidth]{images/avatar.png}}
+\end{minipage}
+\vspace{-1.22em}
+
+\section[匹配优势]{\sectionIcon{\faChalkboardTeacher}{匹配优势}}
+\begin{itemize}
+    \item \textbf{Agent 应用开发基础}：熟悉 LLM 应用基本链路，理解 Prompt 编排、工具调用、RAG 检索增强、会话状态管理和结构化输出，能够从需求拆解到可运行 Demo 完成闭环。
+    \item \textbf{工程实现与交付意识}：具备 Python / TypeScript / FastAPI / React / Git 实践经验，能围绕接口封装、异常处理、日志记录、配置管理和部署文档完成可维护实现。
+    \item \textbf{产品理解与协作能力}：能把业务流程转化为 Agent 任务流，关注用户输入约束、失败兜底、响应可解释性和评测反馈，适应产品、算法、前后端协作节奏。
+\end{itemize}
+
+\section[教育背景]{\sectionIcon{\faGraduationCap}{教育背景}}
+\begin{itemize}
+    \item {\textbf{软件工程硕士，示例大学：校级奖学金；NLP 与信息检索课程项目；技术社团负责人}} \hfill {20XX.09--20XX.06}
+    \item {\textbf{计算机科学与技术学士，示例大学：优秀毕业设计；程序设计竞赛校级奖项}} \hfill {20XX.09--20XX.06}
+\end{itemize}
+
+\section[项目经历]{\sectionIcon{\faProjectDiagram}{项目经历}}
+{\large \textbf{AutoResume：面向 JD 的简历改写 Agent}} \hfill {20XX.03--20XX.06} \\
+\textbf{LLM Agent / Prompt Workflow / LaTeX / Markdown / Python}
+\begin{enumerate}
+    \item 设计从 JD 输入、岗位关键词抽取、baseline 选择、段落重排到 Markdown/PDF 输出的 Agent 工作流，约束模型只基于用户确认事实改写，降低简历内容幻觉风险。
+    \item 编写角色化 Prompt、输入模板和重写规则，支持产品导向、技术导向、招聘筛选等不同风格；将文件命名、输出目录、LaTeX 编译步骤固化为可复用流程。
+    \item 维护匿名 LaTeX 简历模板，完成字段映射、版式压缩、图像资源引用和 XeLaTeX 构建验证，使生成内容能在一页内形成可投递 PDF。
+\end{enumerate}
+
+\vspace{0.05em}
+{\large \textbf{智能客服 Agent Demo}} \hfill {20XX.09--20XX.12} \\
+\textbf{RAG / Tool Calling / FastAPI / React / Vector Search}
+\begin{enumerate}
+    \item 搭建知识库问答 Demo，完成文档切分、向量检索、上下文拼接和引用返回；针对低置信度问题设计转人工、追问和拒答策略。
+    \item 封装订单查询、工单创建、FAQ 检索等模拟工具接口，使用结构化 JSON 约束工具调用参数，并记录调用链路便于调试与复盘。
+    \item 设计基础评测集，对准确性、召回率、响应时延和失败样例进行记录，输出优化建议并迭代 Prompt、检索参数和兜底文案。
+\end{enumerate}
+
+\section[实习经历]{\sectionIcon{\faBriefcase}{实习经历}}
+{\large \textbf{示例科技有限公司}}，AI 应用开发实习生 \hfill {20XX.06--20XX.09} \\
+\textbf{大模型应用 / 后端接口 / 数据整理 / 产品协作}
+\begin{enumerate}
+    \item 参与内部知识助手原型开发，负责需求梳理、接口联调、测试样例整理和使用文档编写，支撑业务同学试用和反馈收集。
+    \item 基于 Python 编写数据清洗与格式转换脚本，整理 FAQ、产品手册和历史问答记录，为 RAG 知识库构建提供标准化输入。
+    \item 跟进 Agent 失败案例，区分检索缺失、Prompt 约束不足、工具参数错误和用户表达歧义等问题，协助研发制定迭代优先级。
+\end{enumerate}
+
+\section[技能与补充信息]{\sectionIcon{\faTools}{技能与补充信息}}
+\begin{itemize}
+    \item \textbf{Agent 与 AI 应用}：Prompt Engineering、RAG、Tool Calling、Function Calling、结构化输出、基础评测集构建。
+    \item \textbf{开发工具}：Python、TypeScript、FastAPI、React、SQLite、Git、Linux、Docker、Markdown、LaTeX。
+    \item \textbf{工程习惯}：接口文档、日志排查、异常兜底、版本管理、代码复现说明；英语可阅读技术文档。
+\end{itemize}
+
+\end{document}

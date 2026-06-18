@@ -1,0 +1,4 @@
+interface:
+  display_name: "Resume Tailor"
+  short_description: "Tailor resumes to JDs and generate Markdown plus PDF outputs."
+  default_prompt: "Use $resume-role-tailor to create a JD-specific resume Markdown and compiled LaTeX PDF with unified naming."

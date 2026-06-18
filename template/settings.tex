@@ -1,0 +1,75 @@
+\documentclass[11pt]{article}
+\usepackage{xltxtra}
+\usepackage{bookmark}
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+\usepackage{url}
+\urlstyle{tt}
+\usepackage{multicol}
+\usepackage{xcolor}
+\usepackage{calc}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\usepackage{relsize}
+\usepackage{xspace}
+\usepackage{fontawesome5}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{siunitx}
+\usepackage{amssymb}
+\usepackage{tabularx}
+\usepackage{fancybox}
+\usepackage{float}
+
+% Shared template settings.
+\CJKsetecglue{}
+\protected\def\Cpp{{C\nolinebreak[4]\hspace{-.05em}\raisebox{.28ex}{\relsize{-1}++}}\xspace}
+\setlength{\parindent}{0pt}
+\pagenumbering{gobble}
+\setlist[itemize]{topsep=0em, leftmargin=*}
+\setlist[enumerate]{topsep=0em, leftmargin=*}
+
+\titleformat{\section}
+  {\Huge\bfseries\raggedright}
+  {}{0em}
+  {}
+  [{\color{ResumeBlue}\titlerule}]
+\titlespacing*{\section}{0cm}{1.2em}{0.8em}
+
+\titleformat{\subsection}
+  {\Large\bfseries\raggedright}
+  {}{0em}
+  {}
+  []
+\titlespacing*{\subsection}{0cm}{0.8em}{0.4em}
+
+\usepackage[
+    a4paper,
+    left=1.2cm,
+    right=1.2cm,
+    top=1.5cm,
+    bottom=1cm,
+    nohead
+]{geometry}
+
+\renewcommand{\arraystretch}{1.2}
+\linespread{1.2}
+\renewcommand{\CJKglue}{\hskip 0.05em}
+
+% Open-source font bundled for reproducible local builds.
+\setmainfont[
+    Path=fonts/,
+    Extension=.ttf,
+    BoldFont=* Bold,
+]{SweiSpring}
+
+\setCJKmainfont[
+    Path=fonts/,
+    Extension=.ttf,
+    BoldFont=* Bold,
+]{SweiSpring}
+
+\definecolor{ResumeBlue}{RGB}{34, 78, 140}

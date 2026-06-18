@@ -1,0 +1,24 @@
+# Generated resume outputs
+outputs/
+*.pdf
+
+# LaTeX build artifacts
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# Local private source material
+private/
+local/
+*.local.md
+*.private.md
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
